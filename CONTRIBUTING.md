@@ -6,7 +6,7 @@ Bug reports and small fixes are welcome. For a new feature, open an issue first,
 
 ## Check a change
 
-[Build the app](docs/DETAILS.md#build-it), then run `python3 check.py`. It runs every check that GitHub runs. [What it needs](docs/ARCHITECTURE.md#tests)
+[Build the app](docs/DETAILS.md#build-it), then run `python3 check.py`. It runs every check that GitHub runs. On a pull request GitHub runs it on Linux and on a Mac, and both must pass. [What it needs](docs/ARCHITECTURE.md#tests)
 
 For something a person can see, put a picture before and after in the pull request.
 
