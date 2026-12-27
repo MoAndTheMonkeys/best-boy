@@ -1,0 +1,10 @@
+.start { display: grid; gap: 14px; width: min(640px, 100%); margin: 24px auto; padding: 22px 24px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); }
+.start h2 { font-size: 18px; }
+.start ol { display: grid; margin: 0; padding: 0; list-style: none; }
+.start li { display: grid; grid-template-columns: 32px minmax(0, 1fr) auto; align-items: center; gap: 12px; padding: 12px 0; }
+.start li + li { border-top: 1px solid var(--line); }
+.start li > span:nth-child(2) { display: grid; gap: 2px; }
+.start small { color: var(--muted); font-size: 13px; line-height: 1.45; }
+.start-mark { display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--surface-3); }
+.start [data-done] .start-mark { background: color-mix(in srgb, var(--green) 18%, var(--surface)); color: var(--green); }
+.start [data-done] b { color: var(--muted); font-weight: 500; }

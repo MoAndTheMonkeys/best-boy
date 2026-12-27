@@ -1,0 +1,110 @@
+[[step]]
+name = "public"
+run = "python3 tools/check_public.py"
+
+[[step]]
+name = "lint"
+run = "npx eslint ."
+
+[[step]]
+name = "types"
+run = "npx tsc --noEmit"
+
+[[step]]
+name = "test"
+run = "npx vitest run src"
+
+[[step]]
+name = "build"
+run = "npm run build"
+slow = true
+
+[[step]]
+name = "team"
+run = "npm run team:check"
+slow = true
+os = ["mac", "linux"]
+
+[[step]]
+name = "rust-lint"
+run = "cargo clippy --manifest-path src-tauri/Cargo.toml --all-targets -- -D warnings"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "rust-test"
+run = "cargo test --manifest-path src-tauri/Cargo.toml"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "app-ui"
+run = "node e2e/smoke.mjs"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "provider-ui"
+run = "node e2e/providers.mjs"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "card-ui"
+run = "node e2e/card.mjs"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "mind-ui"
+run = "node e2e/mind.mjs"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "looks-ui"
+run = "node e2e/looks.mjs"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "mixed-text-ui"
+run = "node e2e/mixed-text.mjs"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "share-ui"
+run = "bash team/test-db.sh node e2e/share.mjs"
+slow = true
+os = ["mac"]
+
+[[step]]
+name = "restart"
+run = "node e2e/restart.mjs"
+slow = true
+os = ["mac"]
+
+[[ban]]
+name = "literal-home-path"
+pattern = '(?i)\b[a-z]:[\\/]+(dev|users)[\\/]|/home/\w+/|/Users/\w+/'
+files = ["**/*.ts", "**/*.tsx", "**/*.mjs", "**/*.rs"]
+why = "A literal path works on one computer only. Take it from the workspace setting or the system's home folder."
+
+[[ban]]
+name = "silenced"
+pattern = 'eslint-disable|@ts-ignore|@ts-nocheck|@ts-expect-error|#\[allow\('
+files = ["**/*.ts", "**/*.tsx", "**/*.js", "**/*.mjs", "**/*.rs"]
+why = "Fix what the tool reports. When a rule is wrong for this project, change it in its config in its own commit and say why."
+
+[[ban]]
+name = "focused-test"
+pattern = '\b(it|test|describe)\.only\('
+files = ["**/*.ts", "**/*.tsx", "**/*.mjs"]
+why = "A focused test hides the rest of the suite. Remove .only."
+
+[[ban]]
+name = "source-comments"
+pattern = '^[ \t]*[/][/]|[ \t]+[/][/] |[ \t][/][*]|[{][/][*]|^[ \t]*[/][*]'
+files = ["team/**/*.ts", "team/**/*.tsx", "team/**/*.sql", "vite.config.ts", "eslint.config.mjs", "src-tauri/build.rs", "src/**/*.ts", "src/**/*.tsx", "src/**/*.css", "src-tauri/src/**/*.rs", "e2e/**/*.mjs", "e2e/**/*.js", "experiments/**/*.mjs", "scripts/**/*.mjs"]
+why = "Explanations go in docs/, and checks in tests."

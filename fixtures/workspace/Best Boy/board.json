@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "generatedAt": "2027-03-02T07:30:00",
+  "lanes": [
+    {
+      "id": "now",
+      "title": "Now",
+      "hint": "Do these first"
+    },
+    {
+      "id": "calls",
+      "title": "Calls",
+      "hint": "Who to ring today"
+    },
+    {
+      "id": "eyes",
+      "title": "Good to know",
+      "hint": "Read, no action yet"
+    },
+    {
+      "id": "answers",
+      "title": "One-word answers",
+      "hint": "Tap one"
+    },
+    {
+      "id": "drafts",
+      "title": "Drafts to send",
+      "hint": "Read, then send"
+    },
+    {
+      "id": "waiting",
+      "title": "Waiting on others"
+    },
+    {
+      "id": "later",
+      "title": "Later today"
+    },
+    {
+      "id": "done",
+      "title": "Done"
+    }
+  ],
+  "cards": [
+    {
+      "id": "f-t1",
+      "lane": "now",
+      "type": "task",
+      "title": "Give six hens a new home",
+      "project": "Harbour Garden",
+      "body": "The old rabbit run is empty.",
+      "tags": [
+        {
+          "text": "Today",
+          "tone": "red"
+        }
+      ],
+      "due": "2027-03-02T15:00:00",
+      "source": "Mail from Bea, 1 Mar",
+      "brief": {
+        "what": "Room for six hens by the tool shed",
+        "why": "She moves to a flat without a garden",
+        "who": "Bea, from the corner house",
+        "stake": "The hens go to a farm two hours away, and their eggs go with them",
+        "when": "Today 15:00, when the farmer calls her"
+      },
+      "next": "Measure the run and answer Bea",
+      "thread": [
+        {
+          "id": "t1",
+          "at": "2027-03-01 17:10",
+          "from": "Bea (neighbour)",
+          "to": "You",
+          "channel": "message",
+          "text": "They lay every day, and they like the rain."
+        }
+      ]
+    },
+    {
+      "id": "f-c1",
+      "lane": "calls",
+      "type": "call",
+      "title": "Call the rope maker",
+      "project": "Harbour Garden",
+      "body": "Can she mend the old swing?",
+      "source": "Your note, 1 Mar"
+    },
+    {
+      "id": "f-e1",
+      "lane": "eyes",
+      "type": "task",
+      "title": "Frost expected on Thursday night",
+      "project": "School Courtyard",
+      "tags": [
+        {
+          "text": "FYI",
+          "tone": "neutral"
+        }
+      ]
+    },
+    {
+      "id": "f-q1",
+      "lane": "answers",
+      "type": "decision",
+      "title": "What grows on the south wall?",
+      "project": "School Courtyard",
+      "answers": [
+        "Pears",
+        "Grapes",
+        "Leave it bare"
+      ]
+    },
+    {
+      "id": "f-q2",
+      "lane": "answers",
+      "type": "decision",
+      "title": "هل نزرع شجرة ليمون في الساحة؟",
+      "project": "School Courtyard",
+      "answers": [
+        "نعم",
+        "لا",
+        "في الربيع"
+      ]
+    },
+    {
+      "id": "f-d1",
+      "lane": "drafts",
+      "type": "draft",
+      "title": "Tell Sara which day you come",
+      "project": "School Courtyard",
+      "source": "Her message, 2 Mar",
+      "draft": {
+        "channel": "message",
+        "to": [
+          "Sara Haddad"
+        ],
+        "cc": [],
+        "subject": "",
+        "text": "أهلا سارة،\nأزور المدرسة صباح الأحد ومعي البذور.\nإلى اللقاء",
+        "author": "assistant"
+      }
+    },
+    {
+      "id": "f-d2",
+      "lane": "drafts",
+      "type": "draft",
+      "title": "Send the marmalade recipe to the volunteers",
+      "project": "Harbour Garden",
+      "draft": {
+        "channel": "email",
+        "to": [
+          "volunteers@example.com"
+        ],
+        "cc": [],
+        "subject": "Marmalade on Saturday",
+        "text": "Hi all,\n\nBring a clean jar and two kilos of oranges. I bring the sugar.\n\nBest,\nRosa",
+        "author": "me"
+      }
+    },
+    {
+      "id": "f-w1",
+      "lane": "waiting",
+      "type": "waiting",
+      "title": "The spare key from the caretaker",
+      "project": "Harbour Garden",
+      "body": "Asked 26 Feb."
+    },
+    {
+      "id": "f-l1",
+      "lane": "later",
+      "type": "reminder",
+      "title": "Turn the compost",
+      "project": "School Courtyard",
+      "due": "2027-03-02T17:00:00"
+    },
+    {
+      "id": "f-x0",
+      "lane": "now",
+      "type": "task",
+      "title": "Order the tomato seedlings",
+      "project": "Harbour Garden",
+      "tags": [
+        {
+          "text": "today",
+          "tone": "red"
+        }
+      ],
+      "source": "Seed shop newsletter, 1 Mar",
+      "body": "Two trays for the greenhouse shelf. The shop takes orders until it closes."
+    },
+    {
+      "id": "f-x1",
+      "lane": "now",
+      "type": "task",
+      "title": "Choose the photos for the gate panel",
+      "project": "Harbour Garden",
+      "tags": [
+        {
+          "text": "this week",
+          "tone": "amber"
+        }
+      ],
+      "source": "Mail from the printer, 28 Feb",
+      "body": "The panel has room for three. You took eleven last autumn."
+    },
+    {
+      "id": "f-x2",
+      "lane": "now",
+      "type": "task",
+      "title": "Choose a place for the pond pump",
+      "project": "School Courtyard",
+      "source": "Mail from Petra, 25 Feb",
+      "body": "By the shed it is close to the power. Behind the hedge nobody hears it.",
+      "brief": {
+        "what": "A place for the pump: by the shed or behind the hedge",
+        "why": "She lays the cable while the trench is open",
+        "who": "Petra, the electrician",
+        "stake": "The lawn is dug up twice",
+        "when": "Wednesday, when the trench closes"
+      },
+      "next": "Tell Petra: shed or hedge",
+      "thread": [
+        {
+          "id": "m1",
+          "at": "2027-02-25 07:50",
+          "from": "Hugo (builder)",
+          "to": "You",
+          "channel": "call",
+          "text": "The trench stays open until Wednesday."
+        },
+        {
+          "id": "m2",
+          "re": "m1",
+          "at": "2027-02-25 11:05",
+          "from": "Petra (electrician)",
+          "to": "You",
+          "channel": "email",
+          "text": "Then I need a place for the pump. By the shed takes 4 metres of cable, behind the hedge 11."
+        },
+        {
+          "id": "m3",
+          "re": "m2",
+          "at": "2027-02-26 16:40",
+          "from": "Hugo (builder)",
+          "to": "You",
+          "channel": "message",
+          "text": "خلف السياج أهدأ."
+        },
+        {
+          "id": "m4",
+          "re": "m1",
+          "at": "2027-02-28 09:25",
+          "from": "Hugo (builder)",
+          "to": "You",
+          "channel": "email",
+          "relays": "The neighbour",
+          "text": "Her window is on the shed side, and she sleeps with it open.",
+          "link": "mail:window@example.com"
+        },
+        {
+          "id": "m5",
+          "at": "2027-03-01 18:10",
+          "from": "Petra (electrician)",
+          "to": "You",
+          "channel": "message",
+          "text": "The cable is in my van."
+        }
+      ],
+      "link": "School Courtyard/Pond pump.md"
+    },
+    {
+      "id": "f-x3",
+      "lane": "calls",
+      "type": "call",
+      "title": "Nadia (head teacher)",
+      "project": "School Courtyard",
+      "source": "Mail from Nadia, 1 Mar",
+      "body": "Can the children plant one bed themselves? She is free after the last lesson."
+    },
+    {
+      "id": "f-x4",
+      "lane": "calls",
+      "type": "call",
+      "title": "Hana (beekeeper)",
+      "project": "School Courtyard",
+      "source": "Your note, 27 Feb",
+      "body": "How far from the playground should two hives stand?"
+    },
+    {
+      "id": "f-x5",
+      "lane": "eyes",
+      "type": "task",
+      "title": "New path lights planned for the harbour",
+      "project": "Harbour Garden",
+      "tags": [
+        {
+          "text": "FYI",
+          "tone": "neutral"
+        }
+      ],
+      "source": "Harbour newsletter, February",
+      "body": "Work starts in the summer."
+    },
+    {
+      "id": "f-x6",
+      "lane": "eyes",
+      "type": "task",
+      "title": "Seed swap at the library",
+      "project": "School Courtyard",
+      "tags": [
+        {
+          "text": "FYI",
+          "tone": "neutral"
+        }
+      ],
+      "source": "Library mail, 26 Feb",
+      "body": "Bring your own envelopes."
+    },
+    {
+      "id": "f-x7",
+      "lane": "answers",
+      "type": "decision",
+      "title": "What do we call the grey cat?",
+      "project": "Harbour Garden",
+      "source": "Mail from Bea, 26 Feb",
+      "answers": [
+        "Pebble",
+        "Fog",
+        "Let the children pick"
+      ]
+    },
+    {
+      "id": "f-x8",
+      "lane": "waiting",
+      "type": "waiting",
+      "title": "Quote for the new website",
+      "project": "Office",
+      "source": "Mail",
+      "body": "The web designer sends it after her holiday."
+    },
+    {
+      "id": "f-x9",
+      "lane": "waiting",
+      "type": "waiting",
+      "title": "Soil test from the lab",
+      "project": "Harbour Garden",
+      "source": "Mail from the lab",
+      "body": "The sample arrived there on 22 Feb."
+    },
+    {
+      "id": "f-x10",
+      "lane": "later",
+      "type": "reminder",
+      "title": "Clean the greenhouse filters",
+      "project": "Office",
+      "source": "Your note",
+      "body": "Once a season."
+    },
+    {
+      "id": "f-x11",
+      "lane": "later",
+      "type": "task",
+      "title": "Read the new tool catalogue",
+      "project": "Office",
+      "source": "Post, 1 Mar",
+      "body": "Look for a lighter hedge trimmer."
+    }
+  ]
+}

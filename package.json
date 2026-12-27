@@ -1,0 +1,44 @@
+{
+  "name": "best-boy",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview",
+    "tauri": "tauri",
+    "icons": "node scripts/icons.mjs",
+    "team:build": "tsc --noEmit -p team && tsc --noEmit -p team/web && vite build team/web",
+    "team:check": "npm run team:build && bash team/test-db.sh bash team/verify.sh",
+    "team:package": "bash team/package.sh",
+    "team:start": "node team/server.ts",
+    "release": "node scripts/release.mjs"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "lucide-react": "^1.95.0",
+    "openid-client": "^6.9.1",
+    "postgres": "^3.4.11",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@tauri-apps/cli": "^2",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.1.8",
+    "@types/react-dom": "^19.1.6",
+    "@vitejs/plugin-react": "^6.0.2",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "globals": "^17.15.0",
+    "playwright": "^1.66.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.0.16",
+    "vitest": "^4.1.12"
+  },
+  "version": "0.1.0",
+  "license": "AGPL-3.0-only",
+  "repository": "github:MoAndTheMonkeys/best-boy"
+}

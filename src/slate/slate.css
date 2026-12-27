@@ -1,0 +1,24 @@
+.slate { display: grid; flex: 1; grid-template-columns: minmax(220px, 300px) minmax(0, 1fr); gap: 16px; min-height: 0; padding: 0 20px 20px; }
+.slate[data-single] { grid-template-columns: minmax(0, 1fr); }
+.slate-list { display: flex; flex-direction: column; gap: 2px; min-height: 0; overflow-y: auto; }
+.slate-project { display: grid; flex: none; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 1px 10px; padding: 10px 12px; border: 0; border-radius: var(--r-m); background: transparent; text-align: start; cursor: pointer; transition: background 0.12s; }
+.slate-project:hover { background: var(--hover); }
+.slate-project[aria-current] { background: var(--surface); box-shadow: 0 0 0 1px var(--line); }
+.slate-project:focus-visible { outline-offset: -2px; }
+.slate-name { overflow: hidden; font-size: 14px; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }
+.slate-next { color: var(--muted); font-size: 12px; white-space: nowrap; }
+.slate-standing { grid-column: 2 / -1; color: var(--muted); font-size: 12px; line-height: 17px; }
+.slate-project[data-late] .slate-standing { color: color-mix(in srgb, var(--red) 70%, var(--text)); }
+.slate-sheet { min-height: 0; padding: 20px 14px 80px; border: 1px solid var(--line); border-radius: var(--r-l); background: var(--surface); overflow-y: auto; }
+.slate-sheet > :not(section) { margin-inline: 10px; }
+.slate-sheet > header { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.slate-sheet h2 { font-size: 22px; line-height: 28px; overflow-wrap: anywhere; }
+.slate-sheet header p { margin-top: 2px; color: var(--muted); }
+.slate-sheet header .btn { flex: none; }
+.slate-date { display: flex; align-items: center; gap: 10px; max-width: 100%; margin-top: 14px; padding: 9px 12px; border: 0; border-radius: var(--r-s); background: var(--surface-2); text-align: start; cursor: pointer; }
+.slate-date:hover { background: var(--hover); }
+.slate-date > svg { flex: none; color: var(--c-dot); }
+.slate-date > span { min-width: 0; overflow-wrap: anywhere; }
+.slate-sheet > section { padding-top: 20px; }
+.slate-sheet h3 { padding: 0 10px 4px; }
+.slate-sheet h3 span { color: var(--muted); font-weight: 500; }

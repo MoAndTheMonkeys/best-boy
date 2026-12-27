@@ -1,0 +1,16 @@
+.capture-layer { position: fixed; inset: 0; z-index: 24; display: grid; justify-items: center; align-items: start; padding: 12vh 20px 20px; background: var(--scrim); overflow-y: auto; }
+.capture { display: grid; gap: 18px; width: min(600px, 100%); padding: 18px 20px; border-radius: var(--r-l); background: var(--surface); box-shadow: var(--float-shadow); animation: rise 0.18s ease-out; }
+.capture-title { display: flex; align-items: center; gap: 8px; }
+.capture .capture-title input { flex: 1; min-width: 0; padding: 4px 0; border: 0; border-radius: 0; outline: 0; background: none; font-size: 20px; font-weight: 600; }
+.capture .capture-title input::placeholder { font-weight: 500; }
+.capture-project { display: grid; gap: 8px; }
+.capture-suggestions { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+.capture-suggestions .chip { max-width: 100%; }
+.capture-suggestions bdi { overflow: hidden; text-overflow: ellipsis; }
+.capture-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 12px; }
+.capture-options select, .capture-options input { width: 100%; min-width: 0; height: 34px; padding: 0 10px; font-weight: 400; }
+.capture-options input:disabled { opacity: 0.5; }
+.capture-foot { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.added { position: fixed; bottom: 20px; left: 50%; z-index: 24; display: flex; align-items: center; gap: 8px; max-width: min(520px, 80vw); padding: 6px 6px 6px 14px; border-radius: var(--r-m); background: var(--surface); box-shadow: var(--float-shadow); transform: translateX(-50%); }
+.added > svg { flex: none; color: var(--green); }
+.added bdi { min-width: 0; overflow: hidden; font-weight: 600; text-overflow: ellipsis; white-space: nowrap; }

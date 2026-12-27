@@ -1,0 +1,6 @@
+.answers { display: flex; flex-wrap: wrap; gap: 6px; min-width: 0; }
+.answers .answer { display: inline-flex; align-items: center; gap: 8px; min-width: 0; max-width: 100%; min-height: 28px; padding: 3px 10px; border-color: var(--line-strong); background: var(--surface-2); font-size: 12px; text-align: start; }
+.answers .answer bdi { overflow-wrap: anywhere; }
+.answers .answer:hover { border-color: var(--violet); }
+.answers .answer.chosen { border-color: transparent; background: var(--c-green-bg); }
+.answers.is-large .answer { min-height: 40px; padding-inline: 14px; font-size: 14px; }

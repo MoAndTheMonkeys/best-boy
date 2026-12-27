@@ -1,0 +1,10 @@
+.picker { display: inline-flex; flex: 0 1 auto; align-items: center; gap: 6px; min-width: 0; height: 32px; padding: 0 8px 0 10px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface-2); font-size: 13px; font-weight: 500; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+.picker:hover, .picker[aria-expanded="true"] { border-color: var(--line-strong); background: var(--hover); }
+.picker > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.picker > svg { flex: none; color: var(--muted); }
+.popover.picker-list { width: max-content; min-width: 200px; max-width: min(320px, calc(100vw - 24px)); border-radius: var(--r-m); }
+.picker-list .pop-body { display: grid; gap: 1px; padding: 5px; }
+.picker-list .menu-row { min-height: 34px; padding-block: 5px; }
+.picker-list .menu-value { display: inline-flex; color: var(--muted); }
+.picker-form { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 6px; margin-top: 4px; padding: 8px 8px 5px; border-top: 1px solid var(--line); }
+.picker-form input { min-width: 0; height: 32px; }

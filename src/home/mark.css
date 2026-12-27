@@ -1,0 +1,10 @@
+.mark { display: inline-grid; flex: none; place-items: center; width: 20px; height: 20px; color: var(--muted); }
+.mark.is-flag, :is(.picker, .menu-row).is-flag > svg:first-child { color: var(--red); }
+.mark.is-flag svg, :is(.picker, .menu-row).is-flag > svg:first-child { fill: currentColor; }
+.mark.is-high, :is(.picker, .menu-row).is-high > svg:first-child { color: color-mix(in srgb, var(--red) 82%, var(--text)); }
+.mark.is-medium, :is(.picker, .menu-row).is-medium > svg:first-child { color: var(--amber); }
+.mark.is-decision { color: var(--violet); }
+.mark.is-call { color: var(--green); }
+.mark.is-draft { color: var(--blue); }
+.mark.is-waiting { color: var(--amber); }
+.mark:is(.is-task, .is-reminder) svg { width: 9px; height: 9px; opacity: 0.85; }

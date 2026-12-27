@@ -1,0 +1,21 @@
+.lines { margin: 0; padding: 0; list-style: none; }
+.line { position: relative; display: flex; align-items: flex-start; gap: 8px; padding: 9px 10px; border-radius: var(--r-s); cursor: pointer; break-inside: avoid; }
+.line + .line::before { content: ""; position: absolute; inset: 0 10px auto 66px; height: 1px; background: var(--line); }
+.line:hover { background: var(--hover); }
+.line-tick { display: grid; flex: none; width: 20px; height: 20px; cursor: default; }
+.line[data-priority="Red flag"] .check input { border-color: var(--red); background: color-mix(in srgb, var(--red) 16%, var(--surface)); }
+.line[data-priority="High"] .check input { border-color: color-mix(in srgb, var(--red) 80%, var(--text)); }
+.line[data-priority="Medium"] .check input { border-color: var(--amber); }
+.line .check input:checked { border-color: var(--green); background: var(--green); }
+.line-text { display: grid; flex: 1; gap: 2px; min-width: 0; }
+.line-title { justify-self: start; max-width: 100%; padding: 0; border: 0; background: none; font-size: 14px; font-weight: 500; line-height: 20px; text-align: start; overflow-wrap: anywhere; cursor: pointer; }
+.line-about { overflow: hidden; color: var(--muted); font-size: 13px; line-height: 18px; text-overflow: ellipsis; white-space: nowrap; }
+.line-text .answers { margin-top: 5px; }
+.line-side { display: flex; flex: none; align-items: center; justify-content: flex-end; gap: 12px; max-width: 46%; min-height: 20px; color: var(--muted); font-size: 12px; }
+.line-notes { display: inline-flex; align-items: center; gap: 4px; }
+.line-when { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.line-when.red { color: color-mix(in srgb, var(--red) 75%, var(--text)); font-weight: 600; }
+.line-when.today { color: var(--today-text); font-weight: 600; }
+.line-when.amber { color: color-mix(in srgb, var(--amber) 60%, var(--text)); }
+.line.is-done { color: var(--muted); }
+.line.is-done .line-title { color: inherit; font-weight: 400; text-decoration: line-through; }

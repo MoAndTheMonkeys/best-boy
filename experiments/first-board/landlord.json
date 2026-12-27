@@ -1,0 +1,7 @@
+{"person":"Kwame, today is Monday 2027-06-07","messages":[
+{"id":"l1","round":1,"source":"mail","at":"2027-06-04 08:12","from":"Ines (flat 3)","to":"Kwame","text":"The boiler is leaking again. The engineer told me it is unsafe to use until the valve is replaced. We have a baby and no hot water. Can you approve the 240 euro repair?"},
+{"id":"l2","round":1,"source":"chat","at":"2027-06-04 13:00","from":"Jonas (engineer)","to":"Kwame","text":"I can fit the valve in flat 3 as soon as you approve. 240 euro."},
+{"id":"l3","round":1,"source":"mail","at":"2027-06-05 09:00","from":"Northway Insurance","to":"Kwame","text":"Your building policy ends on 30 June 2027. To renew, return the signed form before that date. Without it the building is not covered."},
+{"id":"l4","round":1,"source":"chat","at":"2027-06-05 20:10","from":"Kwame","to":"Lena (flat 1)","text":"Hi Lena, any news on the June rent?"},
+{"id":"l5","round":1,"source":"mail","at":"2027-06-06 07:00","from":"PropertyExpo","to":"Kwame","text":"Meet 300 exhibitors! Register today."},
+{"id":"l6","round":1,"source":"mail","at":"2027-06-06 18:22","from":"Marta (flat 2)","to":"Kwame","text":"Thanks for fixing the door so quickly, all good now."}]}

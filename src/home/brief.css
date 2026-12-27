@@ -1,0 +1,7 @@
+.next-step { padding: 9px 12px 10px; border-radius: var(--r-m); background: var(--surface-2); }
+.next-step h3 { color: var(--step-label); font-size: 12px; font-weight: 600; }
+.next-step p { margin-top: 2px; font-size: 14px; line-height: 1.45; white-space: pre-line; overflow-wrap: anywhere; }
+.brief { display: grid; gap: 7px; margin: 0; }
+.brief div { display: grid; grid-template-columns: 100px minmax(0, 1fr); gap: 10px; }
+.brief dt { color: var(--muted); line-height: 1.45; }
+.brief dd { margin: 0; line-height: 1.45; overflow-wrap: anywhere; }

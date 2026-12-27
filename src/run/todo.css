@@ -1,0 +1,28 @@
+.popover.todo-panel { width: min(680px, calc(100vw - 24px)); }
+.todo-panel > .pop-body { padding: 14px 10px 16px; }
+.todo-tools { display: flex; align-items: center; gap: 4px; }
+.todo-tools [role="status"] { flex: 1; color: color-mix(in srgb, var(--red) 80%, var(--text)); }
+.todo > header { padding: 0 10px; }
+.todo > header h1 { font-size: 19px; }
+.todo > header p { margin-top: 2px; color: var(--muted); }
+.todo section { padding-top: 18px; }
+.todo h2 { padding: 0 10px 4px; font-size: 13px; }
+.todo h2 span { color: var(--muted); font-weight: 500; }
+.todo [data-section="overdue"] h2 { color: color-mix(in srgb, var(--red) 72%, var(--text)); }
+.todo .line-side .proj-tag { max-width: 130px; }
+
+@media print {
+  body:has(> .todo-panel) { height: auto; background: #fff; overflow: visible; }
+  html:has(.todo-panel) { height: auto; }
+  body:has(> .todo-panel) > :not(.todo-panel), .todo-panel > .pop-head, .todo .answers { display: none; }
+  html[data-theme] .popover.todo-panel { --text: #000; --muted: #444; --line: #ccc; --line-strong: #000; --surface: #fff; --red: #b01f1f; --today-text: #5a3d00; position: static; display: block; width: auto; max-height: none; overflow: visible; border: 0; border-radius: 0; background: none; box-shadow: none; color: #000; color-scheme: light; animation: none; }
+  .popover.todo-panel > .pop-body { padding: 0; overflow: visible; }
+  .todo h1 { font-size: 18px; }
+  .todo section { padding-top: 10px; }
+  .todo h2 { break-after: avoid; }
+  .todo .line { padding-block: 4px; }
+  .todo .line-title { font-size: 12px; line-height: 16px; }
+  .todo .line-about { font-size: 11px; }
+  .todo .check input { width: 14px; height: 14px; }
+}
+@page { size: A4; margin: 14mm; }
