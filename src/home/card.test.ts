@@ -2,7 +2,7 @@ import { expect, it } from "vitest";
 import { type CardView, type Note, backText, counters, explainer, isParked, laneOf, matchesFocus, notesPrompt, unansweredNotes, urgency } from "../core/model";
 import { parkChoices } from "./park";
 import { type Entry, speakerOf, stamp, threadOf } from "./thread";
-import { sourceLabel } from "./useSource";
+import { sourceLabel, sourceVerb } from "./useSource";
 
 const now = new Date(2037, 11, 23, 9, 0);
 const note = (id: string, minute: number, over: Partial<Note> = {}): Note => ({ id, ts: new Date(2037, 11, 23, 8, minute).toISOString(), text: id, images: [], by: "sweep", ...over });
@@ -86,6 +86,7 @@ it("explains a tile by its next step, else the first sentence of its body", () =
 
 it("labels a source by what opens", () => {
   expect(["Garden/plan.md", "mail:m1@example.com", "https://www.example.com/x"].map(sourceLabel)).toEqual(["Open the file", "Open the email in your mail app", "Open example.com"]);
+  expect(sourceVerb("https://other.example.com/bank.example")).toBe("Open other.example.com");
 });
 
 it("explains a task by its next step, else by the first sentence of its body", () => {

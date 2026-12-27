@@ -6,7 +6,7 @@ import { Button, Check, IconButton } from "../core/ui";
 import { EntryMeta } from "../home/Story";
 import { dayLabel } from "../run/agenda";
 import { CardAsSeen } from "./Seen";
-import { type Shared, teamNotes } from "./sent";
+import { type Shared, othersWhoSee, teamNotes } from "./sent";
 import { type SharedCard, changedSince, choicesOf, firstPick, sharedCard } from "./share";
 import { type Member, type TeamCard, listed, noteOf, toCard } from "./team";
 import "./share.css";
@@ -33,7 +33,7 @@ export interface ShareDesk {
 
 export const ShareContext = createContext<ShareDesk | null>(null);
 
-const FULL = "Always kept private: where it came from, drafts, images, and every other card.";
+const FULL = "Quotes are sent word for word, signatures included. Always kept private: where it came from, drafts, images, and every other card.";
 
 export function asSeenBy(shared: SharedCard, to: Member, me: Member, before?: TeamCard): CardView {
   const story = shared.story.map((entry) => ({ id: entry.id, by: me, ...(entry.from !== me.name && { said: entry.from }), at: entry.at, text: entry.text, re: entry.re }));
@@ -54,7 +54,7 @@ function SharePanel({ c, desk, old, onClose }: { c: CardView; desk: ShareDesk; o
   const choices = choicesOf(c);
   const shared = sharedCard(c, pick, desk.me.name);
   const here = old?.team === team ? old : undefined;
-  const others = here?.seenBy.filter((p) => p.id !== person?.id && p.id !== here.live.assignee?.id) ?? [];
+  const others = here ? othersWhoSee(here, shared.project, person?.id) : [];
   const flip = <T,>(list: T[], id: T) => (list.includes(id) ? list.filter((x) => x !== id) : [...list, id]);
   const go = async () => {
     setBusy(true);

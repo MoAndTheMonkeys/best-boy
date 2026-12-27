@@ -23,6 +23,7 @@
 |---|---|
 | Nothing sends | No send function exists. An email draft opens in the owner's mail app through a `mailto:` address |
 | Mail is only read | `core/mail.rs` opens folders with `EXAMINE` and fetches with `BODY.PEEK` |
+| Nothing is written through a link | The board, its event files and pictures refuse a link inside the work folder. The work folder itself may be a link, because its owner chose it |
 | A card shows its real source | `card_propose` takes a message's ID, and the code copies its writer with the address, its words and its link from the stored message. Only mail in the Sent folder counts as yours. An unknown ID is refused |
 | A card is not proposed twice | `card_propose` takes a key and refuses one that is open |
 | A quote has a speaker | `card_note` refuses a time, a channel or a receiver without the person who said it, and shows words passed on as such. The guide tells the assistant to name the speaker of every quote |

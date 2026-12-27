@@ -268,7 +268,12 @@ async function removed({ head, member, top }) {
   assert.equal((await command(top, "snapshot", { teamId: teams[0].id })).status, 403, "the admin reads no team's cards");
   const source = head.getByRole("link", { name: "Source code" });
   assert.equal(await source.getAttribute("href"), "https://github.com/MoAndTheMonkeys/best-boy");
+  await head.route("**/api/logout", (route) => route.abort());
   await button(head, "Sign out").click();
+  await head.getByRole("heading", { name: "You may still be signed in" }).waitFor();
+  assert.equal(await head.getByText("You are signed out.").count(), 0, "a failed sign-out never says it worked");
+  await head.unroute("**/api/logout");
+  await button(head, "Try signing out again").click();
   await head.getByText("You are signed out.").waitFor();
   await source.waitFor();
   assert.equal((await head.request.get(`${origin}/api/me`)).status(), 401);

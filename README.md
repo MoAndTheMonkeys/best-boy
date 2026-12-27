@@ -4,7 +4,7 @@
 It reads your mail and keeps one card for each thing somebody is waiting for.</p>
 <p align="center"><a href="docs/DETAILS.md#build-it"><b>Build it on your Mac</b></a> &nbsp;·&nbsp; <a href="docs/DETAILS.md#your-first-board">Your first board</a> &nbsp;·&nbsp; <a href="docs/DETAILS.md">Full details</a></p>
 
-https://github.com/user-attachments/assets/b2076cf9-88ca-4eab-b659-b00304cb90a9
+https://github.com/user-attachments/assets/534b5f91-a152-4256-8c4a-fa465e24cf17
 
 ## Highlights
 
@@ -27,4 +27,4 @@ https://github.com/user-attachments/assets/b2076cf9-88ca-4eab-b659-b00304cb90a9
 
 ---
 
-<sub>Copyright (c) 2026 Mo Hilaly. [AGPL-3.0](LICENSE): use it, change it, share it, and publish your changes under the same licence. The model picker and the background helper's lock are adapted from T3 Code, Copyright (c) 2026 T3 Tools Inc., under [their MIT licence](public/T3-LICENSE.txt).<br>On a film set, the best boy keeps the crew's gear, people and paperwork in order.<br>Made by Mo Hilaly, [MO and The Monkeys](https://github.com/MoAndTheMonkeys) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · Music in the video: Sascha Ende, [ende.app](https://ende.app), [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened. Everyone in the pictures is made up. Best Boy is independent: not affiliated with, endorsed by or sponsored by Anthropic, OpenAI or Google.</sub>
+<sub>Copyright (c) 2026 Mo Hilaly. [AGPL-3.0](LICENSE): use it, change it, share it, and publish your changes under the same licence. The model picker and the background helper's lock are adapted from T3 Code, Copyright (c) 2026 T3 Tools Inc., under [their MIT licence](public/T3-LICENSE.txt).<br>On a film set, the best boy keeps the crew's gear, people and paperwork in order.<br>Made by Mo Hilaly, [MO and The Monkeys](https://github.com/MoAndTheMonkeys) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md) · Music in the video: [Happy Beats & Business Moves Vol. 11](https://ende.app/en/song/12876-happy-beats-business-moves-vol-11) by Sascha Ende, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/), shortened. Everyone in the pictures is made up. Best Boy is independent: not affiliated with, endorsed by or sponsored by Anthropic, OpenAI or Google.</sub>

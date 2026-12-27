@@ -13,7 +13,7 @@ export function sourceLabel(link: string): string {
 
 export function sourceVerb(link: string): string {
   if (link.startsWith("mail:")) return "Open email";
-  if (/^https:/i.test(link)) return "Open link";
+  if (/^https:/i.test(link)) return sourceLabel(link);
   return "Open file";
 }
 

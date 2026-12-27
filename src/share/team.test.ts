@@ -2,7 +2,7 @@ import { describe, expect, test } from "vitest";
 import type { CardView } from "../core/model";
 import { makeEvent } from "../core/model";
 import { asSeenBy, newsOf, sharedWith } from "./Sharing";
-import { forServer, sharedIn, teamNotes } from "./sent";
+import { forServer, othersWhoSee, sharedIn, teamNotes } from "./sent";
 import { changedSince, firstPick, sharedCard } from "./share";
 import { type Snapshot, type TeamCard, commandOf, toCard, whoSees } from "./team";
 
@@ -54,6 +54,20 @@ describe("what the desktop reads back from the server", () => {
     expect(sharedWith(wide)).toBe("Shared with Nora and Lina");
     const [left] = sharedIn("team", { ...snapshot(onServer({ assignee: undefined })), people: [people[0]] }, maya);
     expect(sharedWith(left)).toBe("Nobody sees this now");
+  });
+
+  test("the preview names the person who had the card when they keep seeing it", () => {
+    const people = [{ ...maya, role: "lead" as const }, { ...nora, role: "member" as const }, { id: "s", name: "Sami", role: "member" as const }, { id: "g", name: "Lina", role: "guest" as const }];
+    const projects = [{ id: "p", name: "Harbour Garden", people: ["n", "g"] }];
+    const others = (change: Partial<TeamCard>, project = "Harbour Garden", person = "s") => {
+      const [shared] = sharedIn("team", { ...snapshot(onServer(change)), people, projects }, maya);
+      return othersWhoSee(shared, project, person).map((p) => p.name);
+    };
+    expect([others({ audience: "project" }), others({ audience: "team" }), others({ audience: "named" })]).toEqual([["Nora"], ["Nora"], []]);
+    expect(others({ audience: "team", assignee: { id: "g", name: "Lina" } })).toEqual(["Nora"]);
+    expect(others({ audience: "project", readers: [{ id: "g", name: "Lina" }] }, "Another project")).toEqual(["Lina"]);
+    expect(others({ audience: "project" }, "harbour garden")).toEqual(["Nora"]);
+    expect(others({ audience: "team" }, "Harbour Garden", "n")).toEqual(["Sami"]);
   });
 
   test("giving a shared card to someone else previews the team's notes, progress and answer they will also get", () => {

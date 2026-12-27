@@ -8,8 +8,8 @@
 .card-facts:empty { display: none; }
 .card-facts .pill, .card-facts .tile-state { white-space: normal; }
 .card-tools { display: grid; gap: 6px; margin-top: 12px; cursor: default; }
-.card-acts { display: flex; gap: 6px; }
-.card-act { display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 6px; min-width: 0; height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface-2); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
+.card-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+.card-act { display: inline-flex; flex: 1 1 auto; align-items: center; justify-content: center; gap: 6px; min-width: 0; max-width: 100%; min-height: 34px; padding: 0 8px; border: 1px solid var(--line); border-radius: var(--r-s); background: var(--surface-2); font-weight: 600; overflow-wrap: anywhere; cursor: pointer; transition: background 0.12s, border-color 0.12s; }
 .card-act:hover { border-color: var(--line-strong); background: var(--hover); }
 .card-act > svg { flex: none; color: var(--muted); }
 .card-act.is-main { border-color: transparent; background: var(--go); color: var(--on-go); }

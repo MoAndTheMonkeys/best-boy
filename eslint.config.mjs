@@ -5,13 +5,13 @@ import tseslint from "typescript-eslint";
 import globals from "globals";
 
 export default defineConfig(
-  globalIgnores(["**/dist/**", "**/build/**", "**/out/**", "**/coverage/**", "**/.worktrees/**", "**/*.d.ts"]),
+  globalIgnores(["**/dist/**", "**/out/**", "**/*.d.ts"]),
   js.configs.recommended,
   tseslint.configs.recommended,
   {
     files: ["**/*.{ts,tsx}"],
     languageOptions: {
-      parserOptions: { projectService: { allowDefaultProject: ["*.mts"] }, tsconfigRootDir: import.meta.dirname },
+      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
     },
     plugins: { "react-hooks": reactHooks },
     rules: {

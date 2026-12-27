@@ -63,11 +63,16 @@ export function firstPick(c: CardView): Pick {
   return { title: c.title, parts: choicesOf(c).flatMap(({ id }) => (FIRST.includes(id) ? [id] : [])), entries: [] };
 }
 
+function writerOf(note: Note): string {
+  const name = (note.from ?? "Assistant").replace(/\s*<[^<>]+>$/, "").trim();
+  return !name || /\S@\S/.test(name) ? "Sender without a name" : name;
+}
+
 function entryOf(note: Note, owner: string, told: string[]): SharedEntry {
   return {
     id: note.id,
     at: note.ts,
-    from: isMine(note) ? owner : (note.from ?? "Assistant").replace(/\s*<[^<>]+>$/, ""),
+    from: isMine(note) ? owner : writerOf(note),
     text: note.text,
     ...(note.re && told.includes(note.re) && { re: note.re }),
   };

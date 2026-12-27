@@ -49,7 +49,7 @@ The Sources page shows both lines with the real path and a copy button.
 | `done_history` | `{"since": "2027-03-01"}` | closed cards, newest first |
 | `contacts_find` | `{"query": "Priya"}` | people who wrote to the owner: name, email, messages, last |
 | `mail_recent` | `{"since": "2027-03-01 09:00"}` | messages, oldest first, with `more` and `nextOffset` |
-| `mail_read` | `{"id": "<from mail_recent>"}` | one message in full |
+| `mail_read` | `{"id": "<from mail_recent>"}` | one message, up to 20,000 characters; a longer one says at the end that it is cut |
 | `mail_find` | `{"query": "pond price"}` | messages, best match first |
 | `doc_find` | `{"query": "pond pump"}` | files, by name, text or Spotlight |
 | `doc_read` | `{"path": "Harbour/Pond.md"}` | the text. A long file ends with the offset to read on from |

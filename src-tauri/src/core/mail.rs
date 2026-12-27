@@ -224,7 +224,7 @@ fn keep(db: &Connection, account: &str, raw: &Raw) -> Res<bool> {
     let id = m.message_id().map(String::from).unwrap_or_else(|| format!("{}.{}.{account}", raw.folder.replace(' ', "-"), raw.uid));
     let (sender_name, sender) = people(m.from()).into_iter().next().unwrap_or_default();
     let (to, cc) = (people(m.to()), people(m.cc()));
-    let body: String = m.body_text(0).unwrap_or_default().trim().chars().take(BODY_CHARS).collect();
+    let body: String = m.body_text(0).unwrap_or_default().trim().chars().take(BODY_CHARS + 1).collect();
     let files: Vec<String> = m.attachments().filter_map(|a| a.attachment_name().map(String::from)).collect();
     let subject = m.subject().unwrap_or_default().trim().to_string();
     let known: Option<i64> = db.query_row("select rowid from messages where account = ?1 and id = ?2", params![account, id], |r| r.get(0)).optional()?;
@@ -321,6 +321,11 @@ pub fn sync(state: &Connection) -> Res<String> {
 const INBOX: &str = "INBOX";
 const COLUMNS: &str = "m.id, m.at, m.sender_name, m.sender, m.recipients, m.cc, m.subject, m.body, m.files, m.mine";
 
+fn marked(text: String) -> String {
+    let Some((end, _)) = text.char_indices().nth(BODY_CHARS) else { return text };
+    format!("{}\n\n[Cut here: Best Boy keeps the first 20,000 characters of a message. Open it in your mail app for the rest.]", &text[..end])
+}
+
 fn message(r: &rusqlite::Row) -> rusqlite::Result<Message> {
     let list = |text: String| serde_json::from_str(&text).unwrap_or_default();
     Ok(Message {
@@ -331,7 +336,7 @@ fn message(r: &rusqlite::Row) -> rusqlite::Result<Message> {
         to: list(r.get(4)?),
         cc: list(r.get(5)?),
         subject: r.get(6)?,
-        text: r.get(7)?,
+        text: marked(r.get(7)?),
         files: list(r.get(8)?),
         mine: r.get::<_, i64>(9)? == 1,
     })
@@ -469,6 +474,21 @@ mod tests {
             assert_eq!(find(&db, words, 5).unwrap()["messages"].as_array().unwrap().len(), 1, "{words}");
         }
         assert!(read(&db, "nope").unwrap_err().contains("mail_recent"));
+    }
+
+    #[test]
+    fn a_very_long_message_says_that_it_is_cut() {
+        let db = db("cut");
+        let long = |id: &str, n: usize| format!("From: priya@example.com\nMessage-ID: <{id}@example.com>\nSubject: Long\n\n{}", "pond ".repeat(n));
+        put(&db, 1, 1_000, &long("long", 5_000));
+        let whole = |id: &str, extra: &str| format!("From: priya@example.com\nMessage-ID: <{id}@example.com>\nSubject: Whole\n\n{}{extra}", "p".repeat(BODY_CHARS));
+        put(&db, 3, 1_000, &whole("exact", ""));
+        put(&db, 4, 1_000, &whole("over", "q"));
+        put(&db, 2, 1_000, &long("short", 50));
+        let end = |id: &str| read(&db, id).unwrap().text.ends_with("Open it in your mail app for the rest.]");
+        assert_eq!((end("long@example.com"), end("short@example.com")), (true, false));
+        assert_eq!((end("exact@example.com"), end("over@example.com")), (false, true), "only a message that lost something is marked");
+        assert!(!read(&db, "over@example.com").unwrap().text.contains('q'));
     }
 
     #[test]

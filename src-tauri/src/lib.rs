@@ -98,7 +98,7 @@ fn open_email(card: &str) -> Res<String> {
     Ok(said)
 }
 
-fn attach_image(bytes: Vec<u8>, ext: &str) -> Res<String> {
+fn attach_image(d: &Path, bytes: Vec<u8>, ext: &str) -> Res<String> {
     let ext = ext.to_lowercase();
     if !["png", "jpg", "jpeg", "webp", "gif", "heic"].contains(&ext.as_str()) {
         return Err("Only images can be attached to a note".into());
@@ -106,9 +106,9 @@ fn attach_image(bytes: Vec<u8>, ext: &str) -> Res<String> {
     if bytes.len() > 25 * 1024 * 1024 {
         return Err("The image is over 25 MB".into());
     }
-    let d = workspace()?;
     let now = chrono::Local::now();
-    let dir = desk::desk_dir(&d).join("attachments").join(now.format("%Y-%m").to_string());
+    let dir = desk::desk_dir(d).join("attachments").join(now.format("%Y-%m").to_string());
+    paths::no_links(d, &dir)?;
     std::fs::create_dir_all(&dir)?;
     let name = format!(
         "{}-{:04x}.{ext}",
@@ -122,7 +122,7 @@ fn attach_image(bytes: Vec<u8>, ext: &str) -> Res<String> {
         .open(&path)
         .and_then(|mut f| std::io::Write::write_all(&mut f, &bytes))?;
     Ok(path
-        .strip_prefix(&d)
+        .strip_prefix(d)
         .unwrap_or(&path)
         .to_string_lossy()
         .replace(std::path::MAIN_SEPARATOR, "/"))
@@ -212,6 +212,7 @@ pub fn dispatch(cmd: &str, args: &Value) -> Res<Value> {
         "sweep_now" => ok(jobs::sweep_once(&db()?)),
         "open_email" => ok(open_email(arg("card"))),
         "attach_image" => ok(attach_image(
+            &workspace()?,
             serde_json::from_value(args["bytes"].clone()).unwrap_or_default(),
             arg("ext"),
         )),
@@ -499,6 +500,19 @@ mod tests {
         fn drop(&mut self) {
             let _ = fs::remove_dir_all(&self.0);
         }
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn a_picture_is_never_saved_through_a_link() {
+        let t = TestDesk::new("picture");
+        let other = t.0.join("other");
+        fs::create_dir_all(&other).unwrap();
+        std::os::unix::fs::symlink(&other, desk::desk_dir(&t.0).join("attachments")).unwrap();
+        assert!(attach_image(&t.0, vec![1], "png").unwrap_err().contains("is a link"));
+        assert_eq!(fs::read_dir(&other).unwrap().count(), 0);
+        fs::remove_file(desk::desk_dir(&t.0).join("attachments")).unwrap();
+        assert!(t.0.join(attach_image(&t.0, vec![1], "png").unwrap()).exists());
     }
 
     #[test]

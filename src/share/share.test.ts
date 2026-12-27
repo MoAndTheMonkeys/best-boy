@@ -58,6 +58,14 @@ test("a chosen story entry goes without its images, recipient, link or the unsha
   ]);
 });
 
+test("a writer known only by an address is shared without it", () => {
+  const writers = ["price@example.com", "<price@example.com>", "price@example.com <price@example.com>", "Nora (price@example.com)", "Nora <price@example.com>", "Nora"];
+  const notes = writers.map((from, i) => ({ ...card.notes[0], id: `w${i}`, from }));
+  const { story } = sharedCard({ ...card, notes }, { ...firstPick(card), entries: notes.map((n) => n.id) }, "Maya");
+  const nameless = "Sender without a name";
+  expect(story.map((entry) => entry.from)).toEqual([nameless, nameless, nameless, nameless, "Nora", "Nora"]);
+});
+
 test("a private file path is never offered as a link, and a web link is", () => {
   expect(choicesOf(card).map((c) => c.id)).not.toContain("link");
   expect(choicesOf({ ...card, link: "https://example.com/plan" }).map((c) => c.id)).toContain("link");

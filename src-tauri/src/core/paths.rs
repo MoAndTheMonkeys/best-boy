@@ -100,6 +100,18 @@ pub fn inside(workspace: &Path, rel: &str) -> Res<PathBuf> {
     Ok(out)
 }
 
+pub fn no_links(workspace: &Path, path: &Path) -> Res<()> {
+    let rel = path.strip_prefix(workspace).map_err(|_| format!("{} is outside the workspace", path.display()))?;
+    let mut at = workspace.to_path_buf();
+    for part in rel.components() {
+        at.push(part);
+        if std::fs::symlink_metadata(&at).is_ok_and(|m| m.is_symlink()) {
+            return Err(format!("{} is a link to another place, so Best Boy does not write there", at.display()).into());
+        }
+    }
+    Ok(())
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

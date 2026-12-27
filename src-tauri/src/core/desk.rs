@@ -213,19 +213,28 @@ pub fn parse_events<S: AsRef<str>>(lines: &[S]) -> Vec<Event> {
 }
 
 fn note_of(e: &Event) -> Note {
-    entry(&e.value, &e.ts, &e.machine, e.by.as_deref().unwrap_or("me"))
+    entry(&e.card, &e.value, &e.ts, &e.machine, e.by.as_deref().unwrap_or("me"))
 }
 
-fn entry(value: &Value, ts: &str, machine: &str, by: &str) -> Note {
+fn neutral_id(card: &str, id: &str) -> String {
+    use sha2::{Digest, Sha256};
+    if !id.starts_with("mail-") && !id.contains('@') {
+        return id.into();
+    }
+    let hash = Sha256::digest(format!("{card}\n{id}"));
+    format!("m-{}", hash.iter().take(12).map(|b| format!("{b:02x}")).collect::<String>())
+}
+
+fn entry(card: &str, value: &Value, ts: &str, machine: &str, by: &str) -> Note {
     let part = |key: &str| value[key].as_str().map(str::trim).filter(|x| !x.is_empty()).map(String::from);
     Note {
-        id: part("id").unwrap_or_else(|| ts.to_string()),
+        id: part("id").map(|id| neutral_id(card, &id)).unwrap_or_else(|| ts.to_string()),
         ts: part("at").and_then(|at| instant(&at)).unwrap_or_else(|| ts.to_string()),
         text: value.as_str().map(String::from).or_else(|| part("text")).unwrap_or_default(),
         machine: machine.into(),
         images: strings(&value["images"]).unwrap_or_default(),
         by: by.into(),
-        re: part("re"),
+        re: part("re").map(|id| neutral_id(card, &id)),
         from: part("from"),
         to: part("to"),
         channel: part("channel"),
@@ -249,7 +258,7 @@ pub fn retell(notes: &mut Vec<Note>, e: &Event) {
     match e.action.as_str() {
         "note" => keep(notes, note_of(e)),
         "note_edit" => {
-            let id = e.value["id"].as_str().unwrap_or_default();
+            let id = neutral_id(&e.card, e.value["id"].as_str().unwrap_or_default());
             let text = e.value["text"].as_str().unwrap_or_default().trim();
             if text.is_empty() {
                 notes.retain(|n| n.id != id || n.by != "me");
@@ -290,7 +299,7 @@ pub fn reduce(board: &Board, events: &[Event]) -> Vec<CardView> {
         done_at: None,
         answer: None,
         notes: c.thread.iter().fold(vec![], |mut notes, v| {
-            keep(&mut notes, entry(v, since, &board.writer, "assistant"));
+            keep(&mut notes, entry(&c.id, v, since, &board.writer, "assistant"));
             notes
         }),
         priority: if c.tags.iter().any(|t| t.text.trim().eq_ignore_ascii_case("urgent")) { "High" } else { "Normal" }.into(),
@@ -417,6 +426,7 @@ const LANES: [(&str, &str, &str); 7] = [
 
 pub fn begin(workspace: &Path) -> Res<()> {
     let dir = desk_dir(workspace);
+    super::paths::no_links(workspace, &dir.join("board.json"))?;
     fs::create_dir_all(&dir)?;
     let lanes = LANES.map(|(id, title, hint)| Lane { id: id.into(), title: title.into(), hint: Some(hint.to_string()).filter(|h| !h.is_empty()) });
     let board = Board { version: 1, generated_at: utc(chrono::Utc::now()), writer: device().into(), lanes: lanes.into(), cards: vec![] };
@@ -494,6 +504,7 @@ pub fn append_line(workspace: &Path, line: &str) -> Res<()> {
     let parsed: Event = serde_json::from_str(line).map_err(|e| format!("event is not a board event: {e}"))?;
     let line = &serde_json::to_string(&Event { machine: device().into(), ..parsed })?;
     let path = desk_dir(workspace).join(format!("events-{}.jsonl", device()));
+    super::paths::no_links(workspace, &path)?;
     let mut f = OpenOptions::new().create(true).read(true).append(true).open(&path)?;
     f.lock()?;
     let torn = {
@@ -705,6 +716,44 @@ mod tests {
         assert!(open.iter().all(|c| c.card.id != "a2"), "an open matter is proposed once");
         let closed = reduce(&b, &[ev("", "propose", card("a1"), "2037-05-16T08:00:00Z"), ev("a1", "done", Value::Null, "2037-05-16T08:01:00Z"), ev("", "propose", card("a2"), "2037-05-16T08:02:00Z")]);
         assert!(closed.iter().any(|c| c.card.id == "a2"), "a closed matter may come back");
+    }
+
+    #[test]
+    fn a_story_entry_from_a_mail_never_carries_the_mails_id() {
+        let mail = "mail-INBOX.7.rosa@example.com";
+        let card = |id: &str| json!({"id": id, "lane": "now", "type": "task", "title": id, "thread": [{"id": mail, "text": "Pond?"}]});
+        let answer = ev("a1", "note", json!({"id": "n1", "text": "Yes", "re": mail}), "2037-05-16T08:02:00Z");
+        let cards = reduce(&board(), &[ev("", "propose", card("a1"), "2037-05-16T08:00:00Z"), ev("", "propose", card("a2"), "2037-05-16T08:01:00Z"), answer]);
+        let of = |id: &str| cards.iter().find(|c| c.card.id == id).unwrap().notes.clone();
+        let (a, b) = (of("a1"), of("a2"));
+        assert_eq!((a.len(), a[1].re.as_ref()), (2, Some(&a[0].id)), "the answer still points at the mail");
+        assert_ne!(a[0].id, b[0].id, "two cards from one mail cannot be matched to each other");
+        assert!(a.iter().chain(&b).all(|n| !n.id.contains('@') && !n.id.contains("INBOX")));
+        assert_eq!(neutral_id("a1", &a[0].id), a[0].id);
+    }
+
+    #[cfg(unix)]
+    #[test]
+    fn the_board_is_never_written_through_a_link() {
+        use std::os::unix::fs::symlink;
+        let root = std::env::temp_dir().join(format!("desk-links-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        let other = root.join("other");
+        fs::create_dir_all(&other).unwrap();
+        let (folder, file) = (root.join("folder"), root.join("file"));
+        fs::create_dir_all(&folder).unwrap();
+        symlink(&other, desk_dir(&folder)).unwrap();
+        let note = event("t1", "note", json!("hi"), "me");
+        assert!(begin(&folder).unwrap_err().contains("is a link"));
+        assert!(append(&folder, &note).unwrap_err().contains("is a link"));
+        begin(&file).unwrap();
+        symlink(other.join("new"), desk_dir(&file).join(format!("events-{}.jsonl", device()))).unwrap();
+        assert!(append(&file, &note).unwrap_err().contains("is a link"));
+        fs::remove_file(desk_dir(&file).join("board.json")).unwrap();
+        symlink(other.join("board"), desk_dir(&file).join("board.json")).unwrap();
+        assert!(begin(&file).unwrap_err().contains("is a link"));
+        assert_eq!(fs::read_dir(&other).unwrap().count(), 0);
+        fs::remove_dir_all(&root).unwrap();
     }
 
     #[test]

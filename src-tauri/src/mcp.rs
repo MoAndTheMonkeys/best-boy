@@ -143,7 +143,7 @@ fn all_tools() -> Vec<Value> {
         ),
         tool(
             "mail_read",
-            "One message in full, by its id.",
+            "One message by its id: all of it, up to 20,000 characters. A longer one ends with a line that says it is cut.",
             json!({ "id": {"type":"string"} }),
             &["id"],
         ),

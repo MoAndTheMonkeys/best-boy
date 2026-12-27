@@ -9,6 +9,7 @@ export interface Shared {
   sent: SharedCard;
   live: TeamCard;
   seenBy: Member[];
+  others: Member[];
 }
 
 const has = <T>(key: string, value: T | undefined) => (value ? { [key]: value } : {});
@@ -42,9 +43,15 @@ export function sharedIn(team: string, snapshot: Snapshot, me: { id: string; nam
     if (!live.origin || live.steward.id !== me.id) return [];
     const sent = sentOf(live, live.origin, me.name);
     const project = snapshot.projects.find((p) => p.name === live.project);
-    const seenBy = whoSees(reachOf(live), me.id, project, snapshot.people).filter((p) => p.id !== me.id);
-    return [{ card: live.origin, team, pick: pickOf(sent), sent, live, seenBy }];
+    const reach = reachOf(live);
+    const sees = (assignee: string | undefined) => whoSees({ ...reach, assignee }, me.id, project, snapshot.people).filter((p) => p.id !== me.id);
+    return [{ card: live.origin, team, pick: pickOf(sent), sent, live, seenBy: sees(reach.assignee), others: sees(undefined) }];
   });
+}
+
+export function othersWhoSee({ others, live }: Shared, project: string, person: string | undefined): Member[] {
+  const named = live.audience === "project" && live.project.toLowerCase() !== project.toLowerCase();
+  return others.filter((p) => p.id !== person && (!named || live.readers.some((r) => r.id === p.id)));
 }
 
 export const teamNotes = (live: TeamCard): Entry[] => live.story.filter((entry) => !entry.shared);

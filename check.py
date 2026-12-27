@@ -9,7 +9,6 @@ change that passes here passes there.
     python check.py --fast       skip the steps marked slow
     python check.py --only lint  the named steps (comma separated; "bans" names the bans)
     python check.py -v           print all the output of a failed step, not only its tail
-    python check.py --baseline   record today's ban hits as debt (it only ever shrinks, see below)
 
 check.toml:
 
@@ -28,13 +27,9 @@ check.toml:
     why = "Read the folder from config.py: a literal path breaks on other computers."
 
 A ban is the place for a correction: when a mistake comes back, write the pattern and a `why`
-that names the right way. Debt: when a ban is added to code that already breaks it, `--baseline`
-writes the hits per file to check-baseline.json and the check then fails only on a file with
-more hits than its debt. `--baseline` adds debt for a ban it has never seen and lowers the
-numbers of the others; it never raises one, so a new hit is fixed, not recorded.
+that names the right way.
 """
 import argparse
-import json
 import os
 import re
 import signal
@@ -44,11 +39,9 @@ import time
 import tomllib
 from pathlib import Path
 
-KIT = 2
 ROOT = Path(__file__).resolve().parent
 CONFIG = ROOT / "check.toml"
-BASELINE = ROOT / "check-baseline.json"
-OWN = {"check.py", "check.toml", "check-baseline.json"}
+OWN = {"check.py", "check.toml"}
 SYSTEM = {"win32": "windows", "darwin": "mac"}.get(sys.platform, "linux")
 TAIL = 40
 MAX_BYTES = 1_000_000
@@ -110,55 +103,17 @@ def ban_hits(ban, files):
     return hits
 
 
-def read_baseline():
-    """The recorded debt. A file that cannot be read stops the check: rebuilding it from today's
-    hits would record every new hit as debt."""
-    if not BASELINE.exists():
-        return {}
-    try:
-        debt = json.loads(BASELINE.read_text(encoding="utf-8"))
-        if not isinstance(debt, dict) or not all(
-                isinstance(files, dict) and all(isinstance(n, int) for n in files.values()) for files in debt.values()):
-            raise ValueError("not {ban: {file: hits}}")
-    except (OSError, ValueError) as error:
-        print(f"check: {BASELINE.name} cannot be read ({error}). Bring it back from Git, then run again.")
-        sys.exit(2)
-    return debt
-
-
-def write_baseline(bans, files):
-    """Add debt for bans the baseline has never seen; lower, never raise, the rest."""
-    old = read_baseline()
-    new = {}
-    for ban in bans:
-        now = {path: len(found) for path, found in ban_hits(ban, files).items()}
-        if ban["name"] in old:
-            now = {path: min(count, old[ban["name"]][path]) for path, count in now.items() if path in old[ban["name"]]}
-        new[ban["name"]] = dict(sorted(now.items()))   # kept when empty: the ban has been seen
-    if new:
-        BASELINE.write_text(json.dumps(new, indent=2, sort_keys=True) + "\n", encoding="utf-8", newline="\n")
-    elif BASELINE.exists():
-        BASELINE.unlink()
-    total = sum(sum(v.values()) for v in new.values())
-    print(f"check: baseline written, {total} hits of debt in {sum(len(v) for v in new.values())} files.")
-    return 0
-
-
 def run_bans(bans, files):
-    """Print each ban broken beyond its debt. Returns the number of bans that failed."""
-    debt = read_baseline()
+    """Print each ban that is broken. Returns the number of bans that failed."""
     failed = 0
     for ban in bans:
-        owed = debt.get(ban["name"], {})
-        over = {path: found for path, found in ban_hits(ban, files).items() if len(found) > owed.get(path, 0)}
-        if not over:
+        lines = [(path, n, line) for path, found in ban_hits(ban, files).items() for n, line in found]
+        if not lines:
             continue
         failed += 1
         print(f"FAIL ban {ban['name']}: {ban['why']}")
-        lines = [(path, n, line, owed.get(path, 0)) for path, found in over.items() for n, line in found]
-        for path, n, line, allowed in lines[:SHOWN]:
-            note = f"  (this file's debt is {allowed} hits, it now has {len(over[path])})" if allowed else ""
-            print(f"  {path}:{n}: {line[:160]}{note}")
+        for path, n, line in lines[:SHOWN]:
+            print(f"  {path}:{n}: {line[:160]}")
         if len(lines) > SHOWN:
             print(f"  and {len(lines) - SHOWN} more")
     return failed
@@ -235,14 +190,9 @@ def main(argv):
     parser.add_argument("--fast", action="store_true", help="skip the steps marked slow")
     parser.add_argument("--only", default="", help="run the named steps only; bans = the bans")
     parser.add_argument("-v", "--verbose", action="store_true", help="all the output of a failed step")
-    parser.add_argument("--baseline", action="store_true", help="record today's ban hits as debt")
-    parser.add_argument("--version", action="store_true", help="print the kit version")
     args = parser.parse_args(argv)
     for stream in (sys.stdout, sys.stderr):
         stream.reconfigure(encoding="utf-8", errors="replace")
-    if args.version:
-        print(KIT)
-        return 0
     try:
         config = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError) as error:
@@ -253,8 +203,6 @@ def main(argv):
         print("check: fix check.toml first:\n  " + "\n  ".join(wrong))
         return 2
     bans, steps = config.get("ban", []), config.get("step", [])
-    if args.baseline:
-        return write_baseline(bans, project_files())
     only = {name for name in args.only.split(",") if name}
     unknown = only - {"bans"} - {s["name"] for s in steps}
     if unknown:

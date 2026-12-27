@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
+import { Button } from "../../src/core/ui";
 import { listed } from "../../src/share/team";
 import { type Api, type Me, Refused } from "./api";
 import Gate from "./Gate";
@@ -16,7 +17,7 @@ export function keepJoinLink() {
   history.replaceState(null, "", location.pathname);
 }
 
-type State = { kind: "loading" } | { kind: "out"; text: string; again?: boolean } | { kind: "stopped"; text: string } | { kind: "in"; me: Me };
+type State = { kind: "loading" } | { kind: "out"; text: string; again?: boolean } | { kind: "stopped"; text: string } | { kind: "stuck"; text: string } | { kind: "in"; me: Me };
 
 export default function Entry({ api }: { api: Api }) {
   const [state, setState] = useState<State>({ kind: "loading" });
@@ -60,7 +61,11 @@ export default function Entry({ api }: { api: Api }) {
     sessionStorage.setItem(TEAM, next);
     setTeam(next);
   };
-  const leave = () => void api.leave().finally(() => setState({ kind: "out", text: "You are signed out." }));
+  const leave = () =>
+    void api.leave().then(
+      () => setState({ kind: "out", text: "You are signed out." }),
+      (failure) => setState(failure instanceof Refused && failure.status === 401 ? { kind: "out", text: "You are signed out." } : { kind: "stuck", text: failure instanceof Error ? failure.message : String(failure) }),
+    );
 
   if (state.kind === "loading") return <div aria-busy="true" />;
   if (state.kind === "out") {
@@ -74,6 +79,17 @@ export default function Entry({ api }: { api: Api }) {
     return (
       <Gate title="The board cannot open" again={() => void load()}>
         <p role="alert">{state.text}</p>
+      </Gate>
+    );
+  }
+  if (state.kind === "stuck") {
+    return (
+      <Gate title="You may still be signed in">
+        <p role="alert">Signing out did not work. {state.text}</p>
+        <Button onClick={leave}>Try signing out again</Button>
+        <Button kind="secondary" onClick={() => void load()}>
+          Back to the board
+        </Button>
       </Gate>
     );
   }
