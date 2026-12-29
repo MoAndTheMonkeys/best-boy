@@ -46,4 +46,6 @@ The model picker (`src/chat/ModelPicker.tsx`) and the helper's lock (`own_schedu
 
 ## The icon
 
-`icon.svg` at the root is the master: a set radio with one eye. `icon-small.svg` is the same radio drawn plainer, for sizes of 44 pixels and under, where the full one blurs. After changing either, run `npm run icons` on a Mac. That rebuilds the app icons, the copies the web pages use and the picture in the README.
+`icon.svg` at the root is the master: a set radio with one eye. `icon-small.svg` is the same radio drawn plainer, for sizes of 44 pixels and under, where the full one blurs. After changing either, run `npm run icons` on a Mac. That rebuilds the app icons and the copies the web pages use.
+
+`public/icon-animated.svg`, and its copy in `team/web/public`, is the same radio with its eye moving: on opening it reads the cards below it, looks back up and blinks, once, in four seconds. The sidebar, the first screens and the README show it. It stays still for anyone who asked their system for less motion. It is not built by the script, so change it by hand with the master.

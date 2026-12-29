@@ -1,12 +1,12 @@
 import type { ReactNode } from "react";
 import { SOURCE_CODE } from "../../src/core/links";
-import { Button } from "../../src/core/ui";
+import { Button, Logo } from "../../src/core/ui";
 
 export default function Gate({ title, children, signIn, again }: { title: string; children?: ReactNode; signIn?: string; again?: () => void }) {
   return (
     <main className="setup">
       <section className="setup-card gate">
-        <img src="/icon.svg" alt="" width="56" height="56" />
+        <Logo size={56} />
         <h1>{title}</h1>
         {children}
         {signIn && (

@@ -80,3 +80,12 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
     </div>
   );
 }
+
+export function Logo({ size }: { size?: number }) {
+  return (
+    <picture className="logo">
+      <source media="(prefers-reduced-motion: reduce)" srcSet="/icon.svg" />
+      <img src="/icon-animated.svg" alt="" width={size} height={size} />
+    </picture>
+  );
+}

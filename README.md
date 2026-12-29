@@ -1,4 +1,4 @@
-<p align="center"><img src="docs/images/icon.png" width="112" alt=""></p>
+<p align="center"><picture><source media="(prefers-reduced-motion: reduce)" srcset="public/icon.svg"><img src="public/icon-animated.svg" width="112" alt=""></picture></p>
 <h1 align="center">Best Boy</h1>
 <p align="center"><b>One board, for everything that needs you.</b><br>
 It reads your mail and keeps one card for each thing somebody is waiting for.</p>
