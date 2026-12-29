@@ -46,4 +46,4 @@ The model picker (`src/chat/ModelPicker.tsx`) and the helper's lock (`own_schedu
 
 ## The icon
 
-`icon.svg` at the root is the one master: two radios talking to each other. After changing it, run `npm run icons` on a Mac. That rebuilds the app icons and the two copies the web pages use. Sizes of 44 pixels and under get a simpler drawing, with one speaker line and thicker signal marks, because the full one blurs there.
+`icon.svg` at the root is the master: a set radio with one eye. `icon-small.svg` is the same radio drawn plainer, for sizes of 44 pixels and under, where the full one blurs. After changing either, run `npm run icons` on a Mac. That rebuilds the app icons, the copies the web pages use and the picture in the README.

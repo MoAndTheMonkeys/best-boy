@@ -10,16 +10,10 @@ const work = mkdtempSync(join(tmpdir(), "bestboy-icons-"));
 const SMALL_UP_TO = 44;
 const SIZES = [16, 24, 30, 32, 44, 48, 64, 128, 256, 512, 1024];
 
-const RADIOS = /(<path fill="#(?:AAFFEC|5FADFF)" d=")([^"]*)"/g;
-const SPARKS = '<path fill="#FFAD55"';
+const small = readFileSync(join(root, "icon-small.svg"), "utf8");
 const FRAME = 'viewBox="0 0 1024 1024"';
-if ([...master.matchAll(RADIOS)].length !== 2 || !master.includes(SPARKS) || !master.includes(FRAME)) throw new Error("icon.svg no longer has the parts this script simplifies");
-
-const withoutLowerBar = (d) => d.match(/M[^M]*/g).filter((_, i) => i !== 1).join("");
-const small = master
-  .replace(RADIOS, (_, head, d) => `${head}${withoutLowerBar(d)}"`)
-  .replace(SPARKS, `${SPARKS} stroke="#FFAD55" stroke-width="16"`);
-const trimmed = (svg) => svg.replace(FRAME, 'viewBox="92 92 840 840"');
+if (!master.includes(FRAME) || !small.includes(FRAME)) throw new Error("icon.svg and icon-small.svg must both be drawn in a 1024 by 1024 frame");
+const trimmed = (svg) => svg.replace(FRAME, 'viewBox="100 100 824 824"');
 
 const render = (name, svg) => {
   const source = join(work, `${name}.svg`);
@@ -75,6 +69,7 @@ try {
   writeFileSync(join(root, "team/web/public/icon.svg"), trimmed(master));
   writeFileSync(join(root, "team/web/public/tab.svg"), trimmed(small));
   writeFileSync(join(root, "team/web/public/icon.png"), web(512));
+  writeFileSync(join(root, "docs/images/icon.png"), web(256));
 } finally {
   rmSync(work, { recursive: true, force: true });
 }
