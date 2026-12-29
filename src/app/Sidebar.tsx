@@ -5,6 +5,7 @@ import type { Icon } from "../core/ui";
 import type { Filter } from "../core/useFilter";
 import type { AppUpdate } from "../core/useUpdate";
 import LookPicker from "./LookPicker";
+import { Logo } from "../core/ui";
 
 export type Page = "board" | "mind" | "slate" | "done" | "sources" | "shared";
 
@@ -51,7 +52,7 @@ export default function Sidebar({
   return (
     <aside className="side" inert={inert}>
       <div className="side-brand">
-        <img src="/icon.svg" alt="" />
+        <Logo />
         <span>Best Boy</span>
       </div>
       <nav aria-label="Pages">

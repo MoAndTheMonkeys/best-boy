@@ -129,3 +129,4 @@ kbd { padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; backgro
 .empty strong { color: var(--text); }
 .field { display: grid; gap: 6px; font-weight: 600; }
 .field input { font-weight: 400; }
+.logo { display: contents; }

@@ -22,6 +22,7 @@ import type { Api, Me, Refused } from "./api";
 import PeoplePage from "./PeoplePage";
 import { useTeam } from "./useTeam";
 import Who, { SharingContext } from "./Who";
+import { Logo } from "../../src/core/ui";
 
 const MindPage = lazy(() => import("../../src/mind/MindPage"));
 const SlatePage = lazy(() => import("../../src/slate/SlatePage"));
@@ -89,7 +90,7 @@ export default function TeamApp({ api, me, team, choose, onLost, refreshMe, leav
         <div className="app">
           <aside className="side" inert={busy}>
             <div className="side-brand">
-              <img src="/icon.svg" alt="" />
+              <Logo />
               <span>Best Boy</span>
             </div>
             {me.teams.length > 1 && (

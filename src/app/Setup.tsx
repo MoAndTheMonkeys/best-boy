@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import * as api from "../core/backend";
-import { Button } from "../core/ui";
+import { Button, Logo } from "../core/ui";
 
 export default function Setup({ onDone }: { onDone: (workspace: string) => void }) {
   const [name, setName] = useState("");
@@ -27,7 +27,7 @@ export default function Setup({ onDone }: { onDone: (workspace: string) => void 
           void save();
         }}
       >
-        <img src="/icon.svg" alt="" width="56" height="56" />
+        <Logo size={56} />
         <h1>Set up your desk</h1>
         <label className="field">
           Your name
