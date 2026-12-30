@@ -12,7 +12,7 @@ import { projectColor } from "../../src/core/colors";
 import { type Host, HostProvider } from "../../src/core/host";
 import { LATER_LANE, urgency } from "../../src/core/model";
 import { SOURCE_CODE } from "../../src/core/links";
-import type { Icon } from "../../src/core/ui";
+import { Home, type Icon, Loading } from "../../src/core/ui";
 import { useFilter } from "../../src/core/useFilter";
 import BoardPage from "../../src/home/BoardPage";
 import CardMenu from "../../src/home/CardMenu";
@@ -22,7 +22,6 @@ import type { Api, Me, Refused } from "./api";
 import PeoplePage from "./PeoplePage";
 import { useTeam } from "./useTeam";
 import Who, { SharingContext } from "./Who";
-import { Logo } from "../../src/core/ui";
 
 const MindPage = lazy(() => import("../../src/mind/MindPage"));
 const SlatePage = lazy(() => import("../../src/slate/SlatePage"));
@@ -89,10 +88,7 @@ export default function TeamApp({ api, me, team, choose, onLost, refreshMe, leav
       <SharingContext value={sharing}>
         <div className="app">
           <aside className="side" inert={busy}>
-            <div className="side-brand">
-              <Logo />
-              <span>Best Boy</span>
-            </div>
+            <Home go={() => (setOpenId(null), setPage("board"))} />
             {me.teams.length > 1 && (
               <select className="side-team" aria-label="Team" value={team} onChange={(e) => (setOpenId(null), choose(e.target.value))}>
                 {me.teams.map((t) => (
@@ -144,14 +140,14 @@ export default function TeamApp({ api, me, team, choose, onLost, refreshMe, leav
             )}
             {tab && data && <DeskHead title={tab.title} {...view} show={show} />}
             {data ? (
-              <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+              <Suspense fallback={<Loading />}>
                 {page === "board" && <BoardPage {...view} board={board} />}
                 {page === "mind" && <MindPage {...view} board={board} />}
                 {page === "slate" && <SlatePage {...view} board={board} />}
                 {page === "people" && <PeoplePage me={me.id} team={team} data={data} api={api} run={run} />}
               </Suspense>
             ) : (
-              page !== "admin" && <div className="page-loading" aria-busy="true" />
+              page !== "admin" && <Loading />
             )}
             {page === "admin" && <AdminPage api={api} onTeams={refreshMe} onLost={onLost} />}
           </main>

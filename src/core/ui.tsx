@@ -81,11 +81,33 @@ export function Empty({ title, children }: { title: string; children?: ReactNode
   );
 }
 
-export function Logo({ size }: { size?: number }) {
+export function Logo({ size, waiting = false }: { size?: number; waiting?: boolean }) {
   return (
     <picture className="logo">
       <source media="(prefers-reduced-motion: reduce)" srcSet="/icon.svg" />
-      <img src="/icon-animated.svg" alt="" width={size} height={size} />
+      <img src={waiting ? "/icon-loading.svg" : "/icon-animated.svg"} alt="" width={size} height={size} />
     </picture>
   );
+}
+
+export function Home({ go }: { go: () => void }) {
+  return (
+    <button type="button" className="side-brand" aria-label="Best Boy home" title="Best Boy" onClick={go}>
+      <Logo size={40} />
+      <span>Best Boy</span>
+    </button>
+  );
+}
+
+export function Loading({ children }: { children?: ReactNode }) {
+  return (
+    <div className="page-loading" aria-busy="true">
+      <Logo size={96} waiting />
+      {children && <p>{children}</p>}
+    </div>
+  );
+}
+
+export function Maker() {
+  return <span className="maker">Made by MO and The Monkeys</span>;
 }

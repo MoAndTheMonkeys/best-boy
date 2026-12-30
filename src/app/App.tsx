@@ -8,6 +8,7 @@ import { HostProvider } from "../core/host";
 import { type CardView, taskContext, urgency } from "../core/model";
 import { useDesk } from "../core/useDesk";
 import { useFilter } from "../core/useFilter";
+import { Loading } from "../core/ui";
 import { useUpdate } from "../core/useUpdate";
 import Assistant from "../chat/Assistant";
 import BoardPage from "../home/BoardPage";
@@ -105,7 +106,7 @@ export default function App() {
     return () => window.removeEventListener("keydown", onKey);
   }, [go, board, pages]);
 
-  if (workspace === undefined) return desk.error ? <div className="banner" role="alert">{desk.error}</div> : null;
+  if (workspace === undefined) return desk.error ? <div className="banner" role="alert">{desk.error}</div> : <Loading />;
   if (workspace === null) return <Setup onDone={desk.setWorkspace} />;
 
   const covered = !!openCard;
@@ -129,7 +130,8 @@ export default function App() {
         )}
         {onDesk && board && <DeskHead title={PAGES.find((p) => p.id === page)!.title} {...view} show={show} aside={overview && <Freshness overview={overview} refresh={refreshOverview} />} />}
         <Boundary key={page}>
-          <Suspense fallback={<div className="page-loading" aria-busy="true" />}>
+          <Suspense fallback={<Loading />}>
+            {onDesk && !desk.error && (!board || (page === "board" && !cards.length && !overview)) && <Loading />}
             {page === "board" && board && !cards.length && overview && (
               <Start overview={overview} goSources={(tab) => {
                 setSourcesTab(tab);

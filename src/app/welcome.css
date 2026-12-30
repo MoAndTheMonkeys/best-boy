@@ -1,0 +1,24 @@
+.welcome { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); height: 100%; overflow-y: auto; }
+.welcome-sign { display: grid; align-content: center; justify-items: center; gap: 12px; padding: 32px; background: #11131b; color: #fff9ec; text-align: center; }
+.welcome-sign img { width: clamp(200px, 24vw, 340px); height: auto; }
+.welcome-sign h1 { font-size: clamp(44px, 4.6vw, 64px); font-weight: 750; letter-spacing: -0.035em; line-height: 1.05; }
+.welcome-sign p { color: color-mix(in srgb, #fff9ec 76%, #11131b); font-size: 17px; }
+.welcome-work { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 24px; padding: 32px 40px 24px; }
+.welcome-card { display: grid; align-self: center; justify-items: start; gap: 14px; width: min(440px, 100%); }
+.welcome-card h2 { font-size: 26px; }
+.welcome-card p { color: var(--muted); font-size: 14px; line-height: 1.55; }
+.welcome-card .error { color: var(--red); }
+.welcome-card .field { width: 100%; }
+.welcome-card .btn { text-decoration: none; }
+.welcome footer a { color: inherit; }
+.welcome footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 16px; }
+
+@media (max-width: 760px) {
+  .welcome { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; }
+  .welcome-sign { gap: 8px; padding: 36px 24px 32px; }
+  .welcome-sign img { width: 168px; }
+  .welcome-sign h1 { font-size: 40px; }
+  .welcome-sign p { font-size: 15px; }
+  .welcome-work { padding: 28px 24px 20px; }
+  .welcome-card { align-self: start; }
+}

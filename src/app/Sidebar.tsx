@@ -5,7 +5,7 @@ import type { Icon } from "../core/ui";
 import type { Filter } from "../core/useFilter";
 import type { AppUpdate } from "../core/useUpdate";
 import LookPicker from "./LookPicker";
-import { Logo } from "../core/ui";
+import { Home } from "../core/ui";
 
 export type Page = "board" | "mind" | "slate" | "done" | "sources" | "shared";
 
@@ -51,10 +51,7 @@ export default function Sidebar({
   const stateText = needs > 1 ? `${needs} sources need a look` : STATE_WORD[state];
   return (
     <aside className="side" inert={inert}>
-      <div className="side-brand">
-        <Logo />
-        <span>Best Boy</span>
-      </div>
+      <Home go={() => go("board")} />
       <nav aria-label="Pages">
         {pages.map(({ id, label, icon: Glyph }, i) => (
           <button

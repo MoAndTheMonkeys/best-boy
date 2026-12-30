@@ -48,4 +48,6 @@ The model picker (`src/chat/ModelPicker.tsx`) and the helper's lock (`own_schedu
 
 `icon.svg` at the root is the master: a set radio with one eye. `icon-small.svg` is the same radio drawn plainer, for sizes of 44 pixels and under, where the full one blurs. After changing either, run `npm run icons` on a Mac. That rebuilds the app icons and the copies the web pages use.
 
-`public/icon-animated.svg`, and its copy in `team/web/public`, is the same radio with its eye moving: on opening it reads the cards below it, looks back up and blinks, once, in four seconds. The sidebar, the first screens and the README show it. It stays still for anyone who asked their system for less motion. It is not built by the script, so change it by hand with the master.
+`public/icon-animated.svg`, and its copy in `team/web/public`, is the same radio with its eye moving: on opening it reads the cards below it, looks back up and blinks, once, in four seconds. The sidebar, the first screens and the README show it. `icon-loading.svg`, beside it in both folders, is the radio with its eye circling, for a screen that is still loading. Both stay still for anyone who asked their system for less motion. Neither is built by the script, so change them by hand with the master.
+
+The radio's mint, `#79e6c4`, is the app's accent in every look: `--go`, with dark text on it. `--accent` is the same mint for words and lines, and a deeper one in the bright look, where mint on white cannot be read.
