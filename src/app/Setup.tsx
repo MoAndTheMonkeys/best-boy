@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import * as api from "../core/backend";
-import { Button, Logo } from "../core/ui";
+import { Button } from "../core/ui";
+import Welcome from "./Welcome";
 
 export default function Setup({ onDone }: { onDone: (workspace: string) => void }) {
   const [name, setName] = useState("");
@@ -19,16 +20,15 @@ export default function Setup({ onDone }: { onDone: (workspace: string) => void 
     }
   };
   return (
-    <div className="setup">
+    <Welcome>
       <form
-        className="setup-card"
+        className="welcome-card"
         onSubmit={(e) => {
           e.preventDefault();
           void save();
         }}
       >
-        <Logo size={56} />
-        <h1>Set up your desk</h1>
+        <h2>Set up your desk</h2>
         <label className="field">
           Your name
           <input value={name} dir="auto" autoComplete="name" maxLength={120} required onChange={(e) => setName(e.target.value)} />
@@ -45,6 +45,6 @@ export default function Setup({ onDone }: { onDone: (workspace: string) => void 
         )}
         <Button type="submit">Start</Button>
       </form>
-    </div>
+    </Welcome>
   );
 }

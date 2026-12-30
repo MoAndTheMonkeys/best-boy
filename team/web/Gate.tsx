@@ -1,13 +1,19 @@
 import type { ReactNode } from "react";
 import { SOURCE_CODE } from "../../src/core/links";
-import { Button, Logo } from "../../src/core/ui";
+import Welcome from "../../src/app/Welcome";
+import { Button } from "../../src/core/ui";
 
 export default function Gate({ title, children, signIn, again }: { title: string; children?: ReactNode; signIn?: string; again?: () => void }) {
   return (
-    <main className="setup">
-      <section className="setup-card gate">
-        <Logo size={56} />
-        <h1>{title}</h1>
+    <Welcome
+      foot={
+        <a href={SOURCE_CODE} target="_blank" rel="noreferrer">
+          Source code
+        </a>
+      }
+    >
+      <section className="welcome-card">
+        <h2>{title}</h2>
         {children}
         {signIn && (
           <a className="btn primary" href={signIn}>
@@ -19,10 +25,7 @@ export default function Gate({ title, children, signIn, again }: { title: string
             Check again
           </Button>
         )}
-        <a className="sub" href={SOURCE_CODE} target="_blank" rel="noreferrer">
-          Source code
-        </a>
       </section>
-    </main>
+    </Welcome>
   );
 }

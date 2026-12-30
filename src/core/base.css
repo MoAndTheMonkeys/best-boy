@@ -108,7 +108,7 @@ input[type="checkbox"]:where(:not(.switch)):checked { background: var(--green); 
 input[type="checkbox"]:where(:not(.switch)):checked::after { content: ""; width: 9px; height: 5px; margin-top: -3px; border: solid var(--on-mark); border-width: 0 0 2px 2px; transform: rotate(-45deg); }
 
 input[type="radio"] { appearance: none; flex: none; width: 15px; height: 15px; margin: 0; padding: 0; border: 1.5px solid var(--tick); border-radius: 50%; background: var(--surface); cursor: pointer; }
-input[type="radio"]:checked { border: 5px solid var(--go); background: var(--on-go); }
+input[type="radio"]:checked { border: 5px solid var(--accent); background: var(--surface); }
 
 .switch { appearance: none; flex: none; width: 34px; height: 20px; margin: 0; padding: 2px; border-radius: 10px; background: var(--tick); cursor: pointer; transition: background 0.2s; }
 .switch::before { content: ""; display: block; width: 16px; height: 16px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / 25%); transition: transform 0.2s cubic-bezier(0.2, 0.8, 0.2, 1); }
@@ -130,3 +130,4 @@ kbd { padding: 0 5px; border: 1px solid var(--line); border-radius: 4px; backgro
 .field { display: grid; gap: 6px; font-weight: 600; }
 .field input { font-weight: 400; }
 .logo { display: contents; }
+.logo source { display: none; }

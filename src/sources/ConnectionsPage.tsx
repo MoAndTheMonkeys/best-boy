@@ -1,6 +1,6 @@
 import { useState } from "react";
 import * as api from "../core/backend";
-import { Button, Segments, onWindows } from "../core/ui";
+import { Button, Loading, Segments, onWindows } from "../core/ui";
 import type { AppUpdate } from "../core/useUpdate";
 import type { TeamLink as Link } from "../share/useShareDesk";
 import Activity from "./Activity";
@@ -41,7 +41,7 @@ export default function ConnectionsPage({ tab, setTab, overview, refresh, update
       setChecking(false);
     }
   };
-  if (!overview) return <p className="empty">Reading the sources…</p>;
+  if (!overview) return <Loading>Reading the sources…</Loading>;
   const sources = connections(overview);
   const read = sources.filter((s) => s.state !== "off");
   const reread = () => void refresh();

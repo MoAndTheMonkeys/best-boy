@@ -1,6 +1,6 @@
 import { openSource } from "../core/backend";
 import { SOURCE_CODE } from "../core/links";
-import { Button, onWindows } from "../core/ui";
+import { Button, Maker, onWindows } from "../core/ui";
 import type { AppUpdate } from "../core/useUpdate";
 
 function status({ ready, checked, checkError }: AppUpdate) {
@@ -33,6 +33,7 @@ export default function AppVersion({ version, update }: { version: string; updat
           Source code
         </Button>
       </div>
+      <Maker />
     </div>
   );
 }

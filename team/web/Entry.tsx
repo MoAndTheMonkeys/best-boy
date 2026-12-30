@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Button } from "../../src/core/ui";
+import { Button, Loading } from "../../src/core/ui";
 import { listed } from "../../src/share/team";
 import { type Api, type Me, Refused } from "./api";
 import Gate from "./Gate";
@@ -67,7 +67,7 @@ export default function Entry({ api }: { api: Api }) {
       (failure) => setState(failure instanceof Refused && failure.status === 401 ? { kind: "out", text: "You are signed out." } : { kind: "stuck", text: failure instanceof Error ? failure.message : String(failure) }),
     );
 
-  if (state.kind === "loading") return <div aria-busy="true" />;
+  if (state.kind === "loading") return <Loading />;
   if (state.kind === "out") {
     return (
       <Gate title="Your team's board" signIn={state.again ? `${SIGN_IN}?again=1` : SIGN_IN}>

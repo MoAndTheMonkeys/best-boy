@@ -1,6 +1,6 @@
 import { Bot, Check, Mail, RefreshCw } from "lucide-react";
 import type { Overview } from "../core/backend";
-import { Button, type Icon } from "../core/ui";
+import { Button, type Icon, Logo } from "../core/ui";
 import type { SourcesTab } from "../sources/ConnectionsPage";
 import { sweepUnderway } from "./reading";
 import "./start.css";
@@ -27,7 +27,10 @@ export default function Start({ overview, goSources, check, addTask }: { overvie
   const next = steps.findIndex((s) => !s.done);
   return (
     <section className="start" aria-label="Getting started">
-      <h2>Let's fill your board</h2>
+      <header>
+        <Logo size={128} waiting={checking} />
+        <h2>{checking ? "Filling your board" : "Let's fill your board"}</h2>
+      </header>
       <ol>
         {steps.map(({ icon: Glyph, ...s }, i) => (
           <li key={s.title} data-done={s.done || undefined}>

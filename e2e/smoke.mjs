@@ -270,6 +270,8 @@ try {
   await until(async () => (await call("overview")).autonomous === false, "Autonomous turns off");
   await auto.getByRole("button", { name: "Close", exact: true }).click();
   await verifyUpdates(page, check, snap);
+  await page.getByRole("button", { name: "Best Boy home" }).click();
+  check(await until(() => page.locator(".tile").first().isVisible(), "the logo leads back to the board"), "the logo leads back to the board");
 
   check(rig.errors.length === 0, `no page errors ${rig.errors.join(" | ")}`);
 } catch (e) {
